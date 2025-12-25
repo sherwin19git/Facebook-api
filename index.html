@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Graph API Integration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <h1>📱 Facebook Graph API Explorer</h1>
+                <p>Explore your Facebook profile, friends, and posts</p>
+            </div>
+        </header>
+
+        <!-- User Profile Section (Hidden until authenticated) -->
+        <section class="profile-section" id="profileSection" style="display: none;">
+            <div class="profile-container">
+                <div class="profile-avatar">
+                    <img id="profileImage" src="" alt="Profile picture" class="profile-pic">
+                </div>
+                <div class="profile-info">
+                    <h2 id="profileName">User</h2>
+                    <p id="profileEmail" class="profile-email">-</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-label">Friends</span>
+                            <span id="profileFriends" class="stat-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Posts</span>
+                            <span id="profilePosts" class="stat-value">0</span>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-logout">Disconnect</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Authentication Section -->
+        <section class="auth-section" id="authSection">
+            <div class="auth-container">
+                <h2>Step 1: Authentication</h2>
+                <p>To use this application, you need to authenticate with Facebook using OAuth 2.0.</p>
+                <button id="authBtn" class="btn btn-primary">Connect to Facebook</button>
+                <p id="authStatus" class="auth-status"></p>
+            </div>
+        </section>
+
+        <!-- Main Content (Hidden until authenticated) -->
+        <main class="main-content" id="mainContent" style="display: none;">
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="friends-tab" onclick="switchTab('friends')">
+                    👥 Friends
+                </button>
+                <button class="nav-tab" data-tab="posts-tab" onclick="switchTab('posts')">
+                    📝 Posts
+                </button>
+                <button class="nav-tab" data-tab="photos-tab" onclick="switchTab('photos')">
+                    🖼️ Photos
+                </button>
+            </nav>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+
+            <!-- Error Message Container -->
+            <div id="errorContainer" class="error-container" style="display: none;">
+                <span id="errorMessage"></span>
+                <button class="btn-close" onclick="closeError()">✕</button>
+            </div>
+
+            <!-- Friends Tab -->
+            <section id="friends-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>Your Friends</h2>
+                    <button class="btn btn-secondary" onclick="loadFriends()">Refresh Friends</button>
+                </div>
+                <div id="friendsContainer" class="friends-container">
+                    <p id="noFriends" class="no-data">Loading friends...</p>
+                </div>
+            </section>
+
+            <!-- Posts Tab -->
+            <section id="posts-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Your Posts</h2>
+                    <button class="btn btn-secondary" onclick="loadPosts()">Refresh Posts</button>
+                </div>
+                <div id="postsContainer" class="posts-container">
+                    <p id="noPosts" class="no-data">Loading posts...</p>
+                </div>
+            </section>
+
+            <!-- Photos Tab -->
+            <section id="photos-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Your Photos</h2>
+                    <button class="btn btn-secondary" onclick="loadPhotos()">Refresh Photos</button>
+                </div>
+                <div id="photosContainer" class="photos-container">
+                    <p id="noPhotos" class="no-data">Loading photos...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
